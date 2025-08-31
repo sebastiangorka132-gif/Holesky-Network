@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Add Holesky Network</title>
+</head>
+<body style="font-family: Arial, sans-serif; text-align: center; margin-top: 100px;">
+  <h2>⚡ Add Holesky Testnet to MetaMask</h2>
+  <p>Click the button below to add Holesky network to your MetaMask:</p>
+
+  <button onclick="addHolesky()" 
+          style="padding: 10px 20px; font-size: 16px; cursor: pointer;">
+    ➕ Add Holesky Network
+  </button>
+
+  <script>
+    async function addHolesky() {
+      if (window.ethereum) {
+        try {
+          await window.ethereum.request({
+            method: 'wallet_addEthereumChain',
+            params: [{
+              chainId: '0x4268', // 17000 in hex
+              chainName: 'Holesky Testnet',
+              nativeCurrency: {
+                name: 'Ethereum',
+                symbol: 'ETH',
+                decimals: 18
+              },
+              rpcUrls: ['https://ethereum-holesky-rpc.publicnode.com'],
+              blockExplorerUrls: ['https://holesky.etherscan.io']
+            }]
+          });
+        } catch (error) {
+          console.error(error);
+        }
+      } else {
+        alert("MetaMask is not installed. Please install it first.");
+      }
+    }
+  </script>
+</body>
+</html>
